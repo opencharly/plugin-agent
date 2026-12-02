@@ -2,7 +2,7 @@ package agentkind
 
 // capability_invariant_test.go pins the catalog invariant THIS plugin's shape admits.
 //
-// The verb plugins in this sweep (jetkvm, cua, punktfunk, gh) pair a served enum with a
+// The verb plugins in this sweep (jetkvm, gh) pair a served enum with a
 // dispatch switch: every advertised word must be routed and every routed arm must be
 // advertised. This plugin is a KIND plugin and has no op switch — its catalog is the
 // CAPABILITY list Describe advertises against a set of input defs. So the same two

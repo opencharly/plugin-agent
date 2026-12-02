@@ -18,7 +18,7 @@ import (
 // Compat-session CREATION geometry. A detached compat session is created with
 // no attached TTY to inherit a size from, so the facade uses one fixed
 // default — the same 120x40 the candy-authored agent terminal profiles pin
-// (candy/claude-code, candy/codex, candy/gemini). It is only the creation
+// (candy/claude-code, candy/codex). It is only the creation
 // size: a later attach reconciles the profile to the live window
 // (TestTmuxReattachUsesLiveWindowSize) and runtime resize rides typed resize
 // frames.
