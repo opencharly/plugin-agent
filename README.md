@@ -42,7 +42,7 @@ interactive inspection.
 - `candy/plugin-agent/charly.yml` — the `plugin-agent:` candy entity, its
   `plan:` checks, and the embedded `tui-skill:` skill entity.
 - `charly.yml` — the root project manifest (`discover: candy`).
-- `.github/workflows/tag-on-merge.yml` — CalVer tag + `CHANGELOG/` on merge.
+- `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 
 ## Related
 
