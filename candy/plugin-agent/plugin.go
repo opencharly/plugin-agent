@@ -67,7 +67,7 @@ func (agentMeta) Describe(context.Context, *pb.Empty) (*pb.Capabilities, error) 
 	if err != nil {
 		return nil, err
 	}
-	return sdk.BuildCapabilities("2026.199.1330",
+	return sdk.BuildCapabilities(sdk.Version(),
 		[]sdk.ProvidedCapability{
 			{Class: "kind", Word: "agent", InputDef: "#AgentInput"},
 			{Class: "kind", Word: "agent-team", InputDef: "#AgentTeamInput"},
@@ -210,18 +210,18 @@ func runCommand(word string, args []string) error {
 // propagates to Describe (no panic): BuildCLIModel fails only on a malformed
 // grammar, and that must degrade the plugin's registration, never the host.
 func commandModels() (agentModel, tuiModel, tmuxModel *spec.CLIModel, err error) {
-	agentModel, err = sdk.BuildCLIModel(&AgentCmd{}, "agent", "2026.199.1330", "agent")
+	agentModel, err = sdk.BuildCLIModel(&AgentCmd{}, "agent", sdk.Version(), "agent")
 	if err != nil {
 		return nil, nil, nil, err
 	}
 	type tuiRoot struct {
 		Tui TuiCmd `cmd:"" name:"tui" help:"Open the thin Pi-TUI client for the typed agent control plane"`
 	}
-	tuiModel, err = sdk.BuildCLIModel(&tuiRoot{}, "charly", "2026.199.1330", "")
+	tuiModel, err = sdk.BuildCLIModel(&tuiRoot{}, "charly", sdk.Version(), "")
 	if err != nil {
 		return nil, nil, nil, err
 	}
-	tmuxModel, err = sdk.BuildCLIModel(&TmuxCompatCmd{}, "tmux", "2026.199.1330", "tmux")
+	tmuxModel, err = sdk.BuildCLIModel(&TmuxCompatCmd{}, "tmux", sdk.Version(), "tmux")
 	if err != nil {
 		return nil, nil, nil, err
 	}
